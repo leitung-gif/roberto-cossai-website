@@ -176,6 +176,11 @@
     f += "<div><dt>Wo ich stehe</dt><dd>" + stehe + "</dd></div>";
     if (gegliedert && t.abwaegung) {
       var abwaegung = (digital && fragenliste(t.abwaegung)) || h(t.abwaegung);
+      if (t.id === "gesundheit") {
+        var teile = t.abwaegung.match(/^([^?]+?\.)\s+([\s\S]+)$/);
+        var listeFragen = teile && fragenliste(teile[2]);
+        if (listeFragen) abwaegung = "<p>" + h(teile[1]) + "</p>" + listeFragen;
+      }
       if (erreichbarkeit) abwaegung = abwaegung.replace(/\bParkierungsinitiative\b/, '<a href="https://parkraumgestaltung.ch/" rel="noopener">Parkierungsinitiative</a>');
       f += "<div><dt>Was ich abwäge</dt><dd>" + abwaegung + "</dd></div>";
     }
