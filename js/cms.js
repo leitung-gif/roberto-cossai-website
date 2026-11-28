@@ -222,10 +222,17 @@
     textTeile("kern", t.kern);
     textTeile("kurz", t.kurz);
     textTeile("stehe", t.stehe);
-    textTeile("abwaegung", t.abwaegung);
+    var abwaegung = absatzTeile(t.abwaegung);
+    if (abwaegung.length === 1) {
+      var bruch = t.abwaegung.match(/^([\s\S]+?)\s+(Jeder Franken für Sicherheit fehlt anderswo\.[\s\S]*)$/);
+      if (bruch) abwaegung = bruch.slice(1);
+    }
+    m.querySelector('[data-sicherheit-text="abwaegung"]').innerHTML = abwaegung.map(function (absatz) {
+      return "<p>" + h(absatz) + "</p>";
+    }).join("");
     textTeile("voran", t.voran);
     textTeile("frage", t.frage);
-    m.querySelector("[data-sicherheit-belege]").innerHTML = t.belege;
+    m.querySelector("[data-sicherheit-belege]").innerHTML = belegeListe(t.belege, "");
     m.querySelector(".sprungliste").innerHTML = sprung(liste, t.id);
   }
   function abstimmungAnzeigen(einstellungen) {
