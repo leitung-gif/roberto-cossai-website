@@ -149,7 +149,7 @@
     if (gegliedert) frage = "<em>" + frage + "</em>";
     var f = "";
     var belege = t.belege || h(t.belegt) + (t.qn && t.ql ? ' <a class="quelle" href="' + h(t.ql) + '" rel="noopener">' + h(t.qn) + "</a>" : "");
-    if (wohnen || digital) belege = belegeListe(belege, wohnen ? "Die Vernehmlassung läuft" : "");
+    if (wohnen || digital || erreichbarkeit) belege = belegeListe(belege, wohnen ? "Die Vernehmlassung läuft" : "");
     if (bildung) {
       belege = belege.replace(/<li>([\s\S]*?)<\/li>/g, function (_, punkt) {
         punkt = punkt.replace(/^(Mathematik:|Französisch:)/, "<strong>$1</strong>");
@@ -181,12 +181,16 @@
         var listeFragen = teile && fragenliste(teile[2]);
         if (listeFragen) abwaegung = "<p>" + h(teile[1]) + "</p>" + listeFragen;
       }
-      if (erreichbarkeit) abwaegung = abwaegung.replace(/\bParkierungsinitiative\b/, '<a href="https://parkraumgestaltung.ch/" rel="noopener">Parkierungsinitiative</a>');
+      if (erreichbarkeit) {
+        abwaegung = absaetze(t.abwaegung.replace(/\.\s+(?=Damit Trottoirs frei bleiben,)/, ".\n\n"));
+        abwaegung = abwaegung.replace(/\bParkierungsinitiative\b/, '<a href="https://parkraumgestaltung.ch/" rel="noopener">Parkierungsinitiative</a>');
+      }
       f += "<div><dt>Was ich abwäge</dt><dd>" + abwaegung + "</dd></div>";
     }
     if (!gegliedert && t.preis) f += "<div><dt>Was es kostet</dt><dd>" + h(t.preis) + "</dd></div>";
     if (t.voran) {
       var voran = h(t.voran);
+      if (erreichbarkeit) voran = absaetze(t.voran.replace(/\.\s+(?=Beim kantonalen Velonetz,)/, ".\n\n"));
       if (wohnen) voran = wohnSchritte(t.voran);
       if (bildung) {
         var schritte = absatzTeile(t.voran);
