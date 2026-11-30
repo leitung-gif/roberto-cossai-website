@@ -326,12 +326,23 @@
   // ------------------------------------------------ Stimmen und Rückmeldungen
   function stimmen(daten) {
     var echt = sichtbar(daten).filter(function (x) { return x.zustimmung && x.text && x.name; }).sort(reihe);
-    if (!echt.length) return; // bis dahin bleiben die Muster
+    if (!echt.length) return;
     var spur = document.querySelector('[data-cms="stimmen"]');
-    if (!spur) return;
-    spur.innerHTML = echt.map(function (s) {
-      return '<li class="stimme"><blockquote>«' + h(s.text) + '»</blockquote>\n<p class="stimme-wer"><span class="balken">' + h(s.name) + '</span><span class="balken balken-klein">' + h(s.funktion) + "</span></p></li>";
+    if (!spur || spur.contains(document.activeElement) || spur.scrollLeft || spur.querySelector("details[open]")) return;
+    var inhalt = echt.map(function (s) {
+      var kurz = String(s.text).trim();
+      var voll = String(s.volltext || "").trim();
+      var zusatz = s.funktion ? '<span class="balken balken-klein">' + h(s.funktion) + '</span>' : "";
+      var details = "";
+      if (voll && voll !== kurz) {
+        var absaetze = ("«" + voll + "»").split(/\r?\n\s*\r?\n/).map(function (p) {
+          return "<p>" + h(p.trim()) + "</p>";
+        }).join("");
+        details = '<details class="stimme-details"><summary><span class="stimme-lesen">Ganze Stimme lesen</span><span class="stimme-einklappen">Ganze Stimme einklappen</span></summary><blockquote class="stimme-voll">' + absaetze + "</blockquote></details>";
+      }
+      return '<li class="stimme"><blockquote>«' + h(kurz) + '»</blockquote><div class="stimme-unten"><p class="stimme-wer"><span class="balken">' + h(s.name) + "</span>" + zusatz + "</p>" + details + "</div></li>";
     }).join("");
+    spur.innerHTML = inhalt;
     spur.scrollLeft = 0;
     spur.dispatchEvent(new Event("scroll"));
   }
