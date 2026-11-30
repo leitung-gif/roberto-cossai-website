@@ -195,6 +195,7 @@ a:hover { color: var(--farbe-rolle-accent); }
 .pfeil-knopf:hover:not(:disabled) { background: var(--farbe-rolle-on-surface); color: var(--farbe-rolle-surface); }
 .pfeil-knopf:disabled { opacity: .35; cursor: default; }
 .stimmen-spur { grid-column: 1 / -1; display: flex; gap: var(--spalte); margin-right: calc(var(--rand) * -1); padding-right: var(--rand); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.stimmen-spur { align-items: flex-start; }
 .stimmen-spur::-webkit-scrollbar { display: none; }
 .stimme { flex: 0 0 min(68%, 800px); display: flex; flex-direction: column; justify-content: space-between; gap: var(--abstand-12); min-height: 400px; padding: var(--abstand-12); scroll-snap-align: start; background: var(--farbe-rolle-brand); color: var(--farbe-rolle-on-brand); }
 .stimme:nth-child(even) { background: var(--farbe-rolle-tint); color: var(--farbe-rolle-on-surface); }
@@ -202,7 +203,15 @@ a:hover { color: var(--farbe-rolle-accent); }
 .stimme-wer { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--abstand-2); transform: rotate(-1.5deg); transform-origin: 0 100%; line-height: 1.75; }
 .stimme-wer .balken { font-size: var(--gr-klein); font-weight: 700; }
 .stimme-wer .balken-klein { background: var(--farbe-rolle-accent); color: var(--farbe-rolle-on-accent); font-size: 1.0625rem; }
-.stimme-muster { margin-left: auto; padding: 0 var(--abstand-2); border: 1px solid currentColor; font: 500 .9375rem/1.6 var(--titel); transform: rotate(1.5deg); }
+.stimme-unten { min-width: 0; }
+.stimme-details { margin-top: var(--abstand-4); }
+.stimme-details summary { width: fit-content; max-width: 100%; padding: .5rem 0; cursor: pointer; font-weight: 700; }
+.stimme-details summary span { text-decoration: underline; text-underline-offset: .2em; }
+.stimme-details summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.stimme-details .stimme-einklappen, .stimme-details[open] .stimme-lesen { display: none; }
+.stimme-details[open] .stimme-einklappen { display: inline; }
+.stimme .stimme-voll { margin-top: var(--abstand-3); padding-top: var(--abstand-6); border-top: 1px solid currentColor; max-width: 65ch; font: inherit; font-size: clamp(1.0625rem, 1rem + .35vw, 1.3rem); line-height: 1.55; letter-spacing: normal; }
+.stimme-voll p + p { margin-top: 1em; }
 
 /* Positionen, Vorschau */
 .liste-kopf { grid-column: 1 / span 4; }
