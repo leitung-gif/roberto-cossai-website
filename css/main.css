@@ -204,6 +204,10 @@ a:hover { color: var(--farbe-rolle-accent); }
 .stimme-wer .balken { font-size: var(--gr-klein); font-weight: 700; }
 .stimme-wer .balken-klein { background: var(--farbe-rolle-accent); color: var(--farbe-rolle-on-accent); font-size: 1.0625rem; }
 .stimme-unten { min-width: 0; }
+.stimme-kopf { display: flex; align-items: center; gap: var(--abstand-4); }
+.stimme-kopf .stimme-wer { min-width: 0; }
+.stimme-bild { flex: none; display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; object-fit: cover; background: var(--farbe-rolle-surface); color: var(--farbe-rolle-surface-invert); box-shadow: 0 0 0 3px var(--farbe-rolle-surface); font: 800 1.75rem/1 var(--titel); letter-spacing: .02em; }
+.stimme:nth-child(even) .stimme-bild { background: var(--farbe-rolle-surface-invert); color: var(--farbe-rolle-on-invert); }
 .stimme-details { margin-top: var(--abstand-4); }
 .stimme-details summary { width: fit-content; max-width: 100%; padding: .5rem 0; cursor: pointer; font-weight: 700; }
 .stimme-details summary span { text-decoration: underline; text-underline-offset: .2em; }
@@ -471,6 +475,8 @@ form .knopf { margin-top: var(--abstand-6); }
   .namenszug { left: 45cqw; bottom: 4cqw; }
   .nav li:last-child a { display: inline-block; margin-top: var(--abstand-2); }
   .stimme { flex-basis: 90%; min-height: 340px; padding: var(--abstand-6); }
+  .stimme-kopf { gap: var(--abstand-3); }
+  .stimme-bild { width: 64px; height: 64px; font-size: 1.3125rem; }
   .drei p, .drei .zuruf { grid-column: 1 / -1; }
   .drei .zuruf { justify-self: start; text-align: left; margin-top: var(--abstand-3); }
   .clips { grid-template-columns: 1fr; }
