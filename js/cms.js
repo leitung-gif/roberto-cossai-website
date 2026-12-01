@@ -324,11 +324,36 @@
   }
 
   // ------------------------------------------------ Stimmen und Rückmeldungen
+  function stimmeRang(x) { var n = typeof x.reihenfolge === "number" ? x.reihenfolge : parseFloat(x.reihenfolge); return isNaN(n) ? 999 : n; }
+  function stimmeInitialen(name) {
+    var t = String(name).trim().split(/\s+/);
+    return ((t[0] || "").charAt(0) + (t.length > 1 ? t[t.length - 1].charAt(0) : "")).toUpperCase();
+  }
+  // Feld «bild»: Wix-Bildfeld (wix:image://v1/<Datei>/…), Adresse bei static.wixstatic.com oder Datei im Upload (/bilder/…).
+  function stimmeBild(b, kante) {
+    if (b && typeof b === "object") b = b.url || b.src || "";
+    b = String(b || "").trim();
+    var wix = b.match(/^wix:image:\/\/v1\/([^\/#?]+)/) || b.match(/^https:\/\/static\.wixstatic\.com\/media\/([^\/#?]+)/);
+    if (wix) return "https://static.wixstatic.com/media/" + wix[1] + "/v1/fill/w_" + kante + ",h_" + kante + ",al_c,q_85/" + wix[1];
+    return /^\/(bilder|medien)\/[\w.\-\/]+\.(webp|avif|jpe?g|png)$/i.test(b) ? b : "";
+  }
+  function stimmeKopf(s) {
+    var kurzel = h(stimmeInitialen(s.name));
+    var eins = stimmeBild(s.bild, 176);
+    if (!eins) return '<span class="stimme-bild" aria-hidden="true">' + kurzel + "</span>";
+    var zwei = stimmeBild(s.bild, 352);
+    return '<img class="stimme-bild" src="' + h(eins) + '"' + (zwei !== eins ? ' srcset="' + h(eins) + " 1x, " + h(zwei) + ' 2x"' : "") +
+      ' width="88" height="88" alt="" loading="lazy" decoding="async" data-initialen="' + kurzel + '">';
+  }
   function stimmen(daten) {
-    var echt = sichtbar(daten).filter(function (x) { return x.zustimmung && x.text && x.name; }).sort(reihe);
-    if (!echt.length) return;
+    var echt = sichtbar(daten).filter(function (x) { return x.zustimmung && x.text && x.name; })
+      .map(function (x, i) { return { x: x, i: i }; })
+      .sort(function (a, b) { return stimmeRang(a.x) - stimmeRang(b.x) || a.i - b.i; })
+      .map(function (p) { return p.x; });
     var spur = document.querySelector('[data-cms="stimmen"]');
-    if (!spur || spur.contains(document.activeElement) || spur.scrollLeft || spur.querySelector("details[open]")) return;
+    if (!spur) return;
+    spur.closest("section").hidden = !echt.length;
+    if (!echt.length || spur.contains(document.activeElement) || spur.scrollLeft || spur.querySelector("details[open]")) return;
     var inhalt = echt.map(function (s) {
       var kurz = String(s.text).trim();
       var voll = String(s.volltext || "").trim();
@@ -340,9 +365,19 @@
         }).join("");
         details = '<details class="stimme-details"><summary><span class="stimme-lesen">Ganze Stimme lesen</span><span class="stimme-einklappen">Ganze Stimme einklappen</span></summary><blockquote class="stimme-voll">' + absaetze + "</blockquote></details>";
       }
-      return '<li class="stimme"><blockquote>«' + h(kurz) + '»</blockquote><div class="stimme-unten"><p class="stimme-wer"><span class="balken">' + h(s.name) + "</span>" + zusatz + "</p>" + details + "</div></li>";
+      return '<li class="stimme"><blockquote>«' + h(kurz) + '»</blockquote><div class="stimme-unten"><div class="stimme-kopf">' + stimmeKopf(s) + '<p class="stimme-wer"><span class="balken">' + h(s.name) + "</span>" + zusatz + "</p></div>" + details + "</div></li>";
     }).join("");
     spur.innerHTML = inhalt;
+    // Lädt ein Bild nicht, stehen wieder die Initialen da.
+    spur.querySelectorAll("img.stimme-bild").forEach(function (bild) {
+      bild.addEventListener("error", function () {
+        var ersatz = document.createElement("span");
+        ersatz.className = "stimme-bild";
+        ersatz.setAttribute("aria-hidden", "true");
+        ersatz.textContent = bild.dataset.initialen || "";
+        bild.replaceWith(ersatz);
+      });
+    });
     spur.scrollLeft = 0;
     spur.dispatchEvent(new Event("scroll"));
   }

@@ -5,7 +5,8 @@
 .bb-kontakt { margin-top: var(--abstand-6); }
 
 /* Tafel */
-.bb-tafel { padding-block: var(--abstand-16) var(--abstand-12); }
+/* Akzent der Tafel: Cyan aufgehellt, Kontrast 4.67 auf Dunkelblau (Cyan pur 2.73). */
+.bb-tafel { --bb-akzent: #80d0f0; padding-block: var(--abstand-16) var(--abstand-12); }
 .bb-tafel .raster { row-gap: var(--abstand-8); }
 .bb-reiter { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--abstand-2); }
 .bb-reiter button { min-height: 44px; padding: var(--abstand-2) var(--abstand-4); background: transparent; color: var(--farbe-rolle-on-invert); border: 2px solid rgba(255, 255, 255, .38); border-radius: 0; font: 600 1.0625rem/1.2 var(--titel); cursor: pointer; transition: background-color var(--bewegung-dauer-kurz) var(--bewegung-kurve-standard), border-color var(--bewegung-dauer-kurz) var(--bewegung-kurve-standard), color var(--bewegung-dauer-kurz) var(--bewegung-kurve-standard); }
@@ -23,8 +24,8 @@
 .bb-wolke .s1 { font-size: clamp(1rem, .95rem + .3vw, 1.25rem); font-weight: 500; color: rgba(255, 255, 255, .8); }
 .bb-wolke .s2 { font-size: clamp(1.25rem, 1.1rem + .7vw, 1.75rem); font-weight: 600; color: rgba(255, 255, 255, .9); }
 .bb-wolke .s3 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem); font-weight: 700; color: var(--farbe-rolle-on-invert); }
-.bb-wolke .s4 { font-size: clamp(1.875rem, 1.35rem + 2.6vw, 3.75rem); font-weight: 800; color: var(--farbe-rolle-brand); letter-spacing: -.02em; }
-.bb-wolke .bb-mal { display: inline-block; margin-left: .4em; padding: .3em .45em .25em; border: 1px solid currentColor; font-size: max(.75rem, .34em); font-weight: 700; line-height: 1; letter-spacing: 0; vertical-align: .55em; color: var(--farbe-rolle-brand); font-variant-numeric: tabular-nums lining-nums; }
+.bb-wolke .s4 { font-size: clamp(1.875rem, 1.35rem + 2.6vw, 3.75rem); font-weight: 800; color: var(--bb-akzent); letter-spacing: -.02em; }
+.bb-wolke .bb-mal { display: inline-block; margin-left: .4em; padding: .3em .45em .25em; border: 1px solid currentColor; font-size: max(.75rem, .34em); font-weight: 700; line-height: 1; letter-spacing: 0; vertical-align: .55em; color: var(--bb-akzent); font-variant-numeric: tabular-nums lining-nums; }
 .bb-wolke .s4 .bb-mal { color: var(--farbe-rolle-on-invert); }
 @keyframes bb-auftritt { to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .bb-wolke li { animation: none; opacity: 1; transform: none; } }
@@ -41,7 +42,7 @@
 .bb-fuss { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--abstand-4) var(--abstand-8); font-size: var(--gr-fein); }
 .bb-fuss p { opacity: .85; }
 .bb-umschalten { min-height: 44px; padding: var(--abstand-2) 0; background: none; border: 0; color: inherit; font: 600 1.0625rem/1.2 var(--titel); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; cursor: pointer; }
-.bb-umschalten:hover { color: var(--farbe-rolle-brand); }
+.bb-umschalten:hover { color: var(--bb-akzent); }
 
 /* Formular */
 .bb-form { grid-column: 1 / span 7; }
