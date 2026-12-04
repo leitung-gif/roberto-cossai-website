@@ -367,13 +367,15 @@
       }
       return '<li class="stimme"><blockquote>«' + h(kurz) + '»</blockquote><div class="stimme-unten"><div class="stimme-kopf">' + stimmeKopf(s) + '<p class="stimme-wer"><span class="balken">' + h(s.name) + "</span>" + zusatz + "</p></div>" + details + "</div></li>";
     }).join("");
-    // Bis Moritz im CMS gepflegt wird, kommt seine Karte aus der Startseite.
     // Ein CMS-Eintrag hat Vorrang, auch wenn er ausgeblendet ist.
-    var moritz = spur.querySelector('[data-stimme-standard="moritz-falck"]');
-    var moritzImCms = daten.some(function (s) {
-      return String(s.name || "").trim().replace(/\s+/g, " ").toLowerCase() === "moritz falck";
+    var namenImCms = daten.map(function (s) {
+      return String(s.name || "").trim().normalize("NFC").toLowerCase().replace(/\s+/g, "-");
     });
-    spur.innerHTML = inhalt + (moritz && !moritzImCms ? moritz.outerHTML : "");
+    var standard = Array.from(spur.querySelectorAll("[data-stimme-standard]"))
+      .filter(function (karte) {
+        return !namenImCms.includes(karte.dataset.stimmeStandard);
+      }).map(function (karte) { return karte.outerHTML; }).join("");
+    spur.innerHTML = inhalt + standard;
     // Falls Sinans Porträt nicht lädt, stehen seine Initialen da.
     spur.querySelectorAll("img.stimme-bild").forEach(function (bild) {
       bild.addEventListener("error", function () {
