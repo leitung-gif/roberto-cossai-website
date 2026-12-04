@@ -338,6 +338,7 @@
     return /^\/(bilder|medien)\/[\w.\-\/]+\.(webp|avif|jpe?g|png)$/i.test(b) ? b : "";
   }
   function stimmeKopf(s) {
+    if (String(s.name).trim().normalize("NFC") !== "Sinan Güzelsahin") return "";
     var kurzel = h(stimmeInitialen(s.name));
     var eins = stimmeBild(s.bild, 176);
     if (!eins) return '<span class="stimme-bild" aria-hidden="true">' + kurzel + "</span>";
@@ -366,8 +367,14 @@
       }
       return '<li class="stimme"><blockquote>«' + h(kurz) + '»</blockquote><div class="stimme-unten"><div class="stimme-kopf">' + stimmeKopf(s) + '<p class="stimme-wer"><span class="balken">' + h(s.name) + "</span>" + zusatz + "</p></div>" + details + "</div></li>";
     }).join("");
-    spur.innerHTML = inhalt;
-    // Lädt ein Bild nicht, stehen wieder die Initialen da.
+    // Bis Moritz im CMS gepflegt wird, kommt seine Karte aus der Startseite.
+    // Ein CMS-Eintrag hat Vorrang, auch wenn er ausgeblendet ist.
+    var moritz = spur.querySelector('[data-stimme-standard="moritz-falck"]');
+    var moritzImCms = daten.some(function (s) {
+      return String(s.name || "").trim().replace(/\s+/g, " ").toLowerCase() === "moritz falck";
+    });
+    spur.innerHTML = inhalt + (moritz && !moritzImCms ? moritz.outerHTML : "");
+    // Falls Sinans Porträt nicht lädt, stehen seine Initialen da.
     spur.querySelectorAll("img.stimme-bild").forEach(function (bild) {
       bild.addEventListener("error", function () {
         var ersatz = document.createElement("span");
