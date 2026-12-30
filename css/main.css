@@ -155,8 +155,8 @@ a:hover { color: var(--farbe-rolle-accent); }
 /* Mein Weg */
 .weg-bild { grid-column: 1 / span 6; }
 .weg-text { grid-column: 8 / -1; align-self: center; }
-.freisteller { background: var(--farbe-rolle-tint); padding: var(--abstand-12) var(--abstand-8) 0; display: flex; align-items: flex-end; justify-content: center; }
-.freisteller picture { display: block; width: 100%; max-width: 560px; }
+.freisteller { background: var(--farbe-rolle-tint); padding-block-start: var(--abstand-12); }
+.freisteller picture { display: block; width: 100%; }
 .freisteller img { display: block; width: 100%; height: auto; }
 .weg-logo { display: block; width: 136px; height: auto; margin-bottom: var(--abstand-6); }
 .weg-text h2 { font-size: var(--gr-gross); }
