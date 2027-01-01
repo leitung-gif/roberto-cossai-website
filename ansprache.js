@@ -4,7 +4,7 @@
   const sieTexte = {
   "Hoi, ich bin Roberto.": "Grüezi, ich bin Roberto.",
   "Vier Fragen an dich": "Vier Fragen an Sie",
-  "Wo drückt es dich?": "Wo sehen Sie Handlungsbedarf?",
+  "Wo drückt es dich?": "Wo drückt es bei Ihnen?",
   "Wähle eine Frage und schreib mir, was du erlebt hast oder was dir auffällt.": "Wählen Sie eine Frage und schreiben Sie mir, was Sie erlebt haben oder was Ihnen auffällt.",
   "Welcher Behördengang kostet dich oder deinen Betrieb unnötig Zeit?": "Welcher Behördengang kostet Sie oder Ihren Betrieb unnötig Zeit?",
   "Wo war der Weg zum Arzt oder ins Spital für dich zu weit?": "Wo war der Weg zum Arzt oder ins Spital für Sie zu weit?",
@@ -12,11 +12,9 @@
   "Was du von mir erwarten darfst": "Was Sie von mir erwarten dürfen",
   "Ich frage nach, bevor ich urteile, und nehme ernst, was du mir erzählst.": "Ich frage nach, bevor ich urteile, und nehme ernst, was Sie mir erzählen.",
   "Ich nenne dir den nächsten Schritt, den ich machen kann. Sage ich ihn zu, melde ich mich wieder und erzähle dir, was daraus geworden ist, auch wenn sich wenig bewegt hat.": "Ich nenne Ihnen den nächsten Schritt, den ich machen kann. Sage ich ihn zu, melde ich mich wieder und erzähle Ihnen, was daraus geworden ist, auch wenn sich wenig bewegt hat.",
-  "Nimm mech bim Wort.": "Nehmen Sie mich beim Wort.",
   "Was du mir geschildert hast.": "Was Sie mir geschildert haben.",
   "Bis wann du wieder von mir hörst.": "Bis wann Sie wieder von mir hören.",
   "So wählst du mich": "So wählen Sie mich",
-  "Schrib mech zwöimol.": "Schreiben Sie mich zweimal auf den Wahlzettel.",
   "Mein Name darf insgesamt zweimal auf dem Wahlzettel stehen. Steht er auf der FDP-Liste einmal, schreib ihn von Hand in eine freie Zeile. Ist keine Zeile frei, streich dafür einen anderen Namen. Steht mein Name schon zweimal auf der Liste, musst du nichts ändern.": "Mein Name darf insgesamt zweimal auf dem Wahlzettel stehen. Steht er einmal auf der FDP-Liste, schreiben Sie ihn von Hand in eine freie Zeile. Ist keine Zeile frei, streichen Sie dafür einen anderen Namen. Steht mein Name schon zweimal auf der Liste, brauchen Sie nichts zu ändern.",
   "Unterschreib den Stimmrechtsausweis. Gib das Rücksendekuvert so früh zur Post, dass es bis Freitag, 19. März 2027, bei der Stadt Luzern eintrifft. Du kannst es auch direkt in einen dafür vorgesehenen Briefkasten der Stadt einwerfen.": "Unterschreiben Sie den Stimmrechtsausweis. Geben Sie das Rücksendekuvert so früh zur Post, dass es bis Freitag, 19. März 2027, bei der Stadt Luzern eintrifft. Sie können es auch direkt in einen dafür vorgesehenen Briefkasten der Stadt einwerfen.",
   "Am Sonntag, 21. März 2027, im Urnenlokal. Ort und Öffnungszeiten findest du in deinen Wahlunterlagen.": "Am Sonntag, 21. März 2027, im Urnenlokal. Ort und Öffnungszeiten finden Sie in Ihren Wahlunterlagen.",
@@ -84,7 +82,8 @@
   const speicherSchluessel = "robertocossai-ansprache";
   const haupt = document.querySelector("main");
   const marke = document.querySelector(".kopf-marke");
-  const mobil = haupt && haupt.querySelector(":scope > .hero > .raster, :scope > .seitenkopf > .raster, :scope > .raster");
+  const leiste = document.querySelector(".ansprache-leiste");
+  const mobil = leiste && leiste.querySelector(".raster");
   if (!marke || !mobil) return;
 
   const schalter = document.createElement("div");
@@ -110,7 +109,8 @@
   function platzieren() {
     const fokus = schalter.contains(document.activeElement) ? document.activeElement : null;
     if (gross.matches) marke.after(schalter);
-    else mobil.prepend(schalter);
+    else mobil.append(schalter);
+    leiste.hidden = gross.matches;
     if (fokus) fokus.focus({ preventScroll: true });
   }
 
