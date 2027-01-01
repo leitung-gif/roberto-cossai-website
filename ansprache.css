@@ -1,0 +1,78 @@
+.ansprache {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  color: inherit;
+  font: 650 .875rem/1.25 var(--titel);
+  white-space: nowrap;
+}
+.kopf-innen > .ansprache { flex: none; }
+#inhalt .ansprache {
+  grid-column: 1 / -1;
+  justify-self: start;
+  gap: .4rem;
+  margin-block-end: calc(var(--abstand-6) - 2px);
+}
+#inhalt > .hero:has(.ansprache), #inhalt > .seitenkopf:has(.ansprache) {
+  padding-block-start: var(--abstand-4);
+}
+#inhalt > .raster > .ansprache { margin-block-start: var(--abstand-4); }
+.ansprache-felder {
+  --feld-breite: 2.9rem;
+  --blase-x: 0;
+  --spitze-x: .6rem;
+  --spitze-richtung: 1;
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: repeat(2, var(--feld-breite));
+  background: transparent;
+}
+.ansprache[data-aktiv="sie"] .ansprache-felder {
+  --blase-x: var(--feld-breite);
+  --spitze-x: calc(2 * var(--feld-breite) - 1.1rem);
+  --spitze-richtung: -1;
+}
+.ansprache-felder::before, .ansprache-felder::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+.ansprache-felder::before {
+  inset-block: 6px;
+  inset-inline-start: 0;
+  width: var(--feld-breite);
+  background: var(--farbe-basis-dunkelblau);
+  transform: translateX(var(--blase-x));
+}
+.ansprache-felder::after {
+  inset-block-start: calc(100% - 7px);
+  inset-inline-start: 0;
+  border-block-start: .5rem solid var(--farbe-basis-dunkelblau);
+  border-inline-end: .5rem solid transparent;
+  transform: translateX(var(--spitze-x)) scaleX(var(--spitze-richtung));
+}
+.ansprache button {
+  appearance: none;
+  min-height: 2.75rem;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  font: 750 .93rem/1 var(--titel);
+  color: var(--farbe-rolle-on-surface);
+  background: transparent;
+  cursor: pointer;
+}
+.ansprache button[aria-pressed="true"] { color: white; }
+.ansprache button:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ansprache-felder::before, .ansprache-felder::after { transition: transform 140ms ease-out; }
+}
+@media (max-width: 860px) {
+  .seitenkopf:has(.ansprache) .brotkrume { margin-block-end: var(--abstand-6); }
+  .kopf-innen .menue-knopf { margin-inline-start: auto; }
+  .kopf-innen .kopf-fdp { margin-left: 0; }
+}
