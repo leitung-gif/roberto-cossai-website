@@ -519,3 +519,25 @@ form .knopf { margin-top: var(--abstand-6); }
     overflow-wrap: anywhere;
   }
 }
+
+/* Startseite: Kopfraum der freigegebenen Originalporträts. */
+.kampagnenportraet-rahmen { grid-template-rows: minmax(0, 1fr); }
+.kampagnenportraet-rahmen picture { position: relative; min-block-size: 0; }
+.kampagnenportraet-rahmen .kampagnenportraet-buero {
+  position: absolute;
+  inset: 0;
+  object-position: center 64%;
+}
+.freisteller-kampagnenportraet { padding-block-start: 16px; }
+.freisteller-kampagnenportraet picture {
+  aspect-ratio: 2508 / 2527.68;
+  position: relative;
+  overflow: hidden;
+}
+.freisteller-kampagnenportraet img {
+  position: absolute;
+  inset-block-end: 0;
+}
+@media (max-width: 540px) {
+  .freisteller-kampagnenportraet { padding-block-start: 12px; }
+}
