@@ -8,16 +8,14 @@
   white-space: nowrap;
 }
 .kopf-innen > .ansprache { flex: none; }
-#inhalt .ansprache {
-  grid-column: 1 / -1;
-  justify-self: start;
-  gap: .4rem;
-  margin-block-end: calc(var(--abstand-6) - 2px);
+.ansprache-leiste[hidden] { display: none; }
+.ansprache-leiste { padding-block-start: var(--abstand-4); }
+.ansprache-leiste .ansprache { grid-column: 1 / -1; justify-self: start; }
+.ansprache-leiste:not([hidden]) + #inhalt > :is(.hero, .seitenkopf) {
+  padding-block-start: calc(var(--abstand-6) - 2px);
 }
-#inhalt > .hero:has(.ansprache), #inhalt > .seitenkopf:has(.ansprache) {
-  padding-block-start: var(--abstand-4);
-}
-#inhalt > .raster > .ansprache { margin-block-start: var(--abstand-4); }
+#themen .liste-kopf { min-inline-size: 0; }
+#themen .liste-kopf h2 { overflow-wrap: anywhere; }
 .ansprache-felder {
   --feld-breite: 2.9rem;
   --blase-x: 0;
@@ -72,7 +70,7 @@
   .ansprache-felder::before, .ansprache-felder::after { transition: transform 140ms ease-out; }
 }
 @media (max-width: 860px) {
-  .seitenkopf:has(.ansprache) .brotkrume { margin-block-end: var(--abstand-6); }
+  .ansprache-leiste:not([hidden]) + #inhalt > .seitenkopf .brotkrume { margin-block-end: var(--abstand-6); }
   .kopf-innen .menue-knopf { margin-inline-start: auto; }
   .kopf-innen .kopf-fdp { margin-left: 0; }
 }

@@ -8,6 +8,9 @@
   var B = document.documentElement.dataset.basis || "";
   var stellen = document.querySelectorAll("[data-cms], [data-cms-text], [data-cms-instagram]");
   if (!window.fetch || !stellen.length) return;
+  // Die Wix-Themenliste übernimmt die ursprüngliche Frage, auch wenn die Anrede schon umgestellt wurde.
+  var startFragen = new Map(Array.from(document.querySelectorAll('[data-cms="themen-start"] [data-cms-text]'),
+    function (element) { return [element.dataset.cmsText, element.textContent]; }));
 
   function h(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (z) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#x27;" }[z]; }); }
   function url(u) { return /^(https?:|mailto:)/i.test(u || "") ? u : ""; }
@@ -266,8 +269,7 @@
       var o = offen ? offen.textContent : (start[0] || {}).navTitel;
       positionsMarkup(x, start, function (t) {
         var schluessel = "startseite_frage_" + t.id;
-        var lokal = x.querySelector('[data-cms-text="' + schluessel + '"]');
-        return themaZeile(t, t.navTitel === o, ein[schluessel] || (lokal && lokal.textContent));
+        return themaZeile(t, t.navTitel === o, ein[schluessel] || startFragen.get(schluessel));
       });
     });
     document.querySelectorAll('[data-cms="positionen-liste"]').forEach(function (x) {
