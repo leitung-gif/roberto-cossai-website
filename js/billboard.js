@@ -101,6 +101,7 @@
   function zeigen() {
     if (status === "laden") return;
     if (status === "fehler") {
+      fussText.textContent = "Die Pinnwand konnte gerade nicht geladen werden.";
       feld.innerHTML = '<p class="bb-leer">Die Pinnwand konnte gerade nicht geladen werden. Versuch es gleich noch einmal.</p>';
       return;
     }
@@ -109,7 +110,7 @@
     if (!liste.length) {
       feld.innerHTML = '<p class="bb-leer">' + (name ? "Zu «" + h(name) + "» steht noch nichts." : "Die Pinnwand ist noch leer.") +
         ' Der erste Eintrag kann deiner sein.<br><a href="#bb-schreiben">Eintrag schreiben</a></p>';
-      fussText.textContent = "";
+      fussText.textContent = name ? "0 Einträge zu " + name : "0 Einträge auf der Pinnwand.";
       umschalten.hidden = true;
       return;
     }
@@ -139,6 +140,7 @@
       b.tabIndex = an ? 0 : -1;
     });
     aktiv = knopf.dataset.thema;
+    feld.setAttribute("aria-labelledby", knopf.id);
     if (fokus) knopf.focus();
     if (aktiv !== "alle" && form) {
       var r = form.querySelector('input[name="thema"][value="' + aktiv + '"]');
@@ -157,7 +159,6 @@
   umschalten.addEventListener("click", function () {
     alsListe = !alsListe;
     umschalten.textContent = alsListe ? "Als Wolke zeigen" : "Als Liste zeigen";
-    umschalten.setAttribute("aria-pressed", alsListe ? "true" : "false");
     zeigen();
   });
 
@@ -165,11 +166,17 @@
   if (form) {
     var text = form.querySelector("#bb-text"), zaehler = form.querySelector(".bb-zaehler"), antwort = form.querySelector(".antwort");
     var knopf = form.querySelector("button[type=submit]");
+    var zeichenstatus = form.querySelector("#bb-zeichenstatus");
+    var vorher = MAX;
+    var erstesThema = form.querySelector('input[name="thema"]');
     knopf.disabled = false;
     function zaehle() {
       var rest = MAX - text.value.length;
       zaehler.textContent = rest + " Zeichen frei";
       zaehler.classList.toggle("knapp", rest <= 15);
+      if (rest === 0 || (rest <= 15 && vorher > 15)) zeichenstatus.textContent = zaehler.textContent;
+      else if (rest > 15 || vorher === 0) zeichenstatus.textContent = "";
+      vorher = rest;
     }
     text.addEventListener("input", zaehle);
     zaehle();
@@ -177,9 +184,21 @@
 
     function fehler(id, meldung) {
       var p = form.querySelector('[data-fehler="' + id + '"]');
-      if (p) p.textContent = meldung || "";
-      var f = id === "thema" ? form.querySelector(".bb-themen") : form.querySelector("#bb-text");
-      if (f) { if (meldung) f.setAttribute("aria-invalid", "true"); else f.removeAttribute("aria-invalid"); }
+      if (!p) return !meldung;
+      p.textContent = meldung || "";
+      var felder = id === "thema" ? form.querySelectorAll('input[name="thema"]') : [text];
+      p.dataset.ziel = id === "thema" ? erstesThema.id : text.id;
+      felder.forEach(function (feld) {
+        var beschreibung = id === "thema" ? [] : ["bb-hilfe", "bb-zaehler"];
+        if (meldung) {
+          beschreibung.push(p.id);
+          feld.setAttribute("aria-invalid", "true");
+        } else {
+          feld.removeAttribute("aria-invalid");
+        }
+        if (beschreibung.length) feld.setAttribute("aria-describedby", beschreibung.join(" "));
+        else feld.removeAttribute("aria-describedby");
+      });
       return !meldung;
     }
     form.addEventListener("submit", function (e) {
@@ -195,12 +214,14 @@
       else if (/@/.test(wert)) meldung = "Bitte ohne E-Mail-Adressen.";
       else if (/(\d[\s/.-]?){7,}/.test(wert)) meldung = "Bitte ohne Telefonnummern.";
       ok = fehler("text", meldung) && ok;
-      if (!ok) { (form.querySelector("[aria-invalid=true] input, #bb-text[aria-invalid=true]") || text).focus(); return; }
+      form.dispatchEvent(new Event("formularpruefung"));
+      if (!ok) return;
       // Das versteckte Feld fängt einfache Formularbots ab.
       var topf = form.querySelector(".topf input");
       if (topf && topf.value) { danke(); return; }
       if (Date.now() - zuletzt < 60000) { antwort.textContent = "Dein letzter Eintrag ist gerade angekommen. Warte bitte eine Minute, bevor du den nächsten abschickst."; return; }
-      knopf.disabled = true; knopf.textContent = "Wird gesendet …";
+      if (knopf.getAttribute("aria-disabled") === "true") return;
+      knopf.setAttribute("aria-disabled", "true"); knopf.textContent = "Wird gesendet …";
       holeToken().then(function (tok) {
         return post("wix-data/v2/items", { dataCollectionId: EINGANG, dataItem: { data: { thema: thema, text: wert } } }, tok);
       }).then(function () {
@@ -208,13 +229,12 @@
         danke();
       }).catch(function () {
         antwort.textContent = "Dein Eintrag konnte nicht gesendet werden. Versuch es noch einmal oder schreib mir an hallo@robertocossai.ch.";
-      }).then(function () { knopf.disabled = false; knopf.textContent = "Eintrag abschicken"; });
+      }).then(function () { knopf.removeAttribute("aria-disabled"); knopf.textContent = "Eintrag abschicken"; });
     });
     function danke() {
       text.value = ""; zaehle();
       antwort.classList.add("gut");
       antwort.textContent = "Danke, dein Eintrag ist angekommen. Er erscheint an der Pinnwand, wenn ich ihn freigebe.";
-      antwort.focus();
     }
   }
 

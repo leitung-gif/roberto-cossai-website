@@ -3,6 +3,14 @@
   "use strict";
   document.documentElement.classList.add("js");
 
+  function fokusAmSprungziel() {
+    if (location.hash !== "#was-mich-gepraegt-hat" && location.hash !== "#email-kontakt") return;
+    var ziel = document.getElementById(location.hash.slice(1));
+    if (ziel) ziel.focus();
+  }
+  fokusAmSprungziel();
+  window.addEventListener("hashchange", fokusAmSprungziel);
+
   var knopf = document.querySelector(".menue-knopf");
   var nav = document.querySelector(".nav");
   if (knopf && nav) {
@@ -18,6 +26,29 @@
       }
     });
   }
+
+  // Die Fehlerübersicht verwendet dieselben Meldungen wie die Formularfelder.
+  document.querySelectorAll("form").forEach(function (form) {
+    var uebersicht = form.querySelector("[data-fehleruebersicht]");
+    if (!uebersicht) return;
+    form.addEventListener("formularpruefung", function () {
+      var liste = uebersicht.querySelector("ul");
+      liste.replaceChildren();
+      form.querySelectorAll('.fehler:not(:empty)').forEach(function (meldung) {
+        var feld = document.getElementById(meldung.dataset.ziel || meldung.dataset.fehler);
+        if (!feld) return;
+        var eintrag = document.createElement("li");
+        var link = document.createElement("a");
+        link.href = "#" + feld.id;
+        link.textContent = meldung.textContent;
+        link.addEventListener("click", function (e) { e.preventDefault(); feld.focus(); });
+        eintrag.appendChild(link);
+        liste.appendChild(eintrag);
+      });
+      uebersicht.hidden = !liste.children.length;
+      if (!uebersicht.hidden) uebersicht.focus();
+    });
+  });
 
   // Mobil: fester Knopf weicht, solange ein anderer Aufruf im Bild ist
   var aufrufe = document.querySelectorAll(".hero-aktion, .schluss-text .knopf, form[data-modus]");
@@ -53,7 +84,7 @@
     var zahl = steuerung.querySelector(".stimmen-zahl");
     var knoepfe = steuerung.querySelectorAll("button");
     var karten = spur.children;
-    var stelle = 0;
+    var statusStimme = steuerung.querySelector(".stimmen-meldung");
     var aktuell = function () {
       var best = 0, abstand = Infinity;
       for (var i = 0; i < karten.length; i++) {
@@ -63,19 +94,30 @@
       return best;
     };
     var melden = function () {
+      steuerung.hidden = karten.length < 2;
+      if (!karten.length) return;
       var i = aktuell();
       var ende = spur.scrollLeft + spur.clientWidth >= spur.scrollWidth - 2;
-      if (ende) i = karten.length - 1;
-      stelle = i;
       zahl.textContent = (i + 1) + " von " + karten.length;
-      knoepfe[0].disabled = spur.scrollLeft < 2;
-      knoepfe[1].disabled = ende;
+      knoepfe[0].setAttribute("aria-disabled", String(spur.scrollLeft < 2));
+      knoepfe[1].setAttribute("aria-disabled", String(ende));
     };
-    steuerung.hidden = false;
+    function kartenposition(karte) {
+      return Math.min(karte.offsetLeft - karten[0].offsetLeft, spur.scrollWidth - spur.clientWidth);
+    }
     knoepfe.forEach(function (k) {
       k.addEventListener("click", function () {
-        var ziel = karten[Math.max(0, Math.min(karten.length - 1, stelle + Number(k.dataset.schritt)))];
-        spur.scrollTo({ left: ziel.offsetLeft - karten[0].offsetLeft, behavior: ruhig ? "auto" : "smooth" });
+        if (!karten.length || k.getAttribute("aria-disabled") === "true") return;
+        var richtung = Number(k.dataset.schritt);
+        var ziel = Array.from(karten).filter(function (karte) {
+          return (kartenposition(karte) - spur.scrollLeft) * richtung > 2;
+        });
+        var karte = richtung < 0 ? ziel[ziel.length - 1] : ziel[0];
+        if (!karte) return;
+        var name = karte.querySelector(".stimme-wer .balken");
+        statusStimme.textContent = "Stimme " + (Array.from(karten).indexOf(karte) + 1) + " von " + karten.length +
+          (name ? ", " + name.textContent : "");
+        spur.scrollTo({ left: kartenposition(karte), behavior: ruhig ? "auto" : "smooth" });
       });
     });
     var wartet = false;
@@ -84,21 +126,9 @@
       wartet = true;
       requestAnimationFrame(function () { wartet = false; melden(); });
     }, { passive: true });
+    new MutationObserver(melden).observe(spur, { childList: true });
+    window.addEventListener("resize", melden);
     melden();
-  }
-
-  // Luzerner Punktfahne: bewegt erst im Bild, unter reduzierter Bewegung bleibt die stille Fassung
-  var fahne = document.querySelector(".fahne video");
-  if (fahne && !ruhig && "IntersectionObserver" in window) {
-    var basis = document.documentElement.dataset.basis || "";
-    new IntersectionObserver(function (eintraege, b) {
-      if (!eintraege[0].isIntersecting) return;
-      b.disconnect();
-      fahne.src = basis + fahne.dataset.video;
-      fahne.addEventListener("playing", function () { fahne.parentNode.classList.add("laeuft"); }, { once: true });
-      var p = fahne.play();
-      if (p && p.catch) p.catch(function () { /* Autoplay gesperrt: still bleiben */ });
-    }, { rootMargin: "200px" }).observe(fahne.parentNode);
   }
 
   // Tage bis zur Wahl, immer aktuell
@@ -124,11 +154,19 @@
       var gut = true;
       form.querySelectorAll("[required]").forEach(function (feld) {
         var meldung = form.querySelector('[data-fehler="' + feld.id + '"]');
-        var ok = feld.type === "checkbox" ? feld.checked : feld.checkValidity();
-        feld.setAttribute("aria-invalid", ok ? "false" : "true");
-        if (meldung) meldung.textContent = ok ? "" : feld.dataset.meldung;
-        if (!ok && gut) { feld.focus(); gut = false; }
+        var ok = feld.checkValidity() && (feld.type === "checkbox" || Boolean(feld.value.trim()));
+        if (ok) feld.removeAttribute("aria-invalid");
+        else feld.setAttribute("aria-invalid", "true");
+        if (meldung) {
+          meldung.textContent = ok ? "" : feld.dataset.meldung;
+          var beschreibung = (feld.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (id) { return id && id !== meldung.id; });
+          if (!ok) beschreibung.push(meldung.id);
+          if (beschreibung.length) feld.setAttribute("aria-describedby", beschreibung.join(" "));
+          else feld.removeAttribute("aria-describedby");
+        }
+        gut = gut && ok;
       });
+      form.dispatchEvent(new Event("formularpruefung"));
       if (!gut) return;
       var topf = form.querySelector(".topf input");
       if ((topf && topf.value) || Date.now() - start < 2000) return;
@@ -140,7 +178,6 @@
           antwort.textContent = text;
           antwort.classList.toggle("gut", !!gut);
           antwort.classList.toggle("fehlschlag", !gut);
-          antwort.focus();
         };
         if (Date.now() - (form._zuletzt || 0) < 60000) { melden("Deine Nachricht ist gerade angekommen. Warte bitte eine Minute, bevor du die nächste schickst.", true); return; }
         var API = "https://www.wixapis.com/";
@@ -161,7 +198,8 @@
           rueckfrage: feld("rueckfrage"),
           seite: location.pathname + location.search
         };
-        knopfSenden.disabled = true;
+        if (knopfSenden.getAttribute("aria-disabled") === "true") return;
+        knopfSenden.setAttribute("aria-disabled", "true");
         var knopfText = knopfSenden.textContent;
         knopfSenden.textContent = "Wird gesendet …";
         post("oauth2/token", { clientId: "e3e490e0-547d-42ad-becf-f52c5acb338f", grantType: "anonymous" }).then(function (d) {
@@ -173,7 +211,7 @@
         }).catch(function () {
           melden(form.dataset.fehlschlag, false);
         }).then(function () {
-          knopfSenden.disabled = false;
+          knopfSenden.removeAttribute("aria-disabled");
           knopfSenden.textContent = knopfText;
         });
         return;

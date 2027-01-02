@@ -102,13 +102,13 @@
   function themaZeile(t, offen, frage) {
     return '<details class="thema-zeile" name="thema"' + (offen ? " open" : "") + '>\n<summary><span class="thema-marke">' + h(t.navTitel) + '</span><span class="thema-frage-gross">' + h(frage || t.frage) +
       '</span><span class="zeichen" aria-hidden="true"></span></summary>\n<div class="thema-antwort"><p class="thema-kern">' + h(t.kern) + "</p><p>" + h(t.id === "sicherheit" || t.id === "wohnen" ? (t.uebersicht || t.kurz) : t.kurz) +
-      '</p>\n<p class="thema-wege"><a class="knopf knopf-mundart" lang="gsw" href="' + B + "/kontakt.html?thema=" + h(t.id) + '">' + 'Säg mer, wo' + '</a><a href="' + B +
-      "/positionen/" + h(t.id) + '.html">Meine Position lesen</a></p></div>\n</details>';
+      '</p>\n<p class="thema-wege"><a class="knopf" href="' + B + "/kontakt.html?thema=" + h(t.id) + '">Anliegen zu ' + h(t.navTitel || t.titel) + ' schreiben</a><a href="' + B +
+      "/positionen/" + h(t.id) + '.html">Position zu ' + h(t.navTitel || t.titel) + ' lesen</a></p></div>\n</details>';
   }
   function themaBlock(t) {
     var l = B + "/positionen/" + h(t.id) + ".html";
     return '<section class="thema" id="' + h(t.id) + '"><div class="raster">\n<h2><a class="thema-link" href="' + l + '">' + h(t.titel) + '</a></h2>\n<div class="thema-text"><p class="thema-kern">' +
-      h(t.kern) + "</p><p>" + h(t.uebersicht || t.kurz) + '</p>\n<p class="thema-weiter"><a href="' + l + '">Ganze Position lesen</a></p></div>\n</div></section>';
+      h(t.kern) + "</p><p>" + h(t.uebersicht || t.kurz) + '</p>\n<p class="thema-weiter"><a href="' + l + '">Position zu ' + h(t.navTitel || t.titel) + ' lesen</a></p></div>\n</div></section>';
   }
   function sprung(liste, ohne) {
     return liste.filter(function (t) { return t.id !== ohne; }).map(function (t) { return '<li><a href="' + B + "/positionen/" + h(t.id) + '.html">' + h(t.navTitel || t.titel) + "</a></li>"; }).join("");
@@ -204,7 +204,7 @@
     return '<section class="flaeche-marke seitenkopf"><div class="raster">\n<nav class="brotkrume" aria-label="Brotkrume"><ol><li><a href="' + B + '/">Start</a></li><li><a href="' + B +
       '/positionen.html">Positionen</a></li><li aria-current="page">' + h(t.navTitel) + "</li></ol></nav>\n<h1>" + h(t.titel) + '</h1>\n<p class="einstieg">' + (gegliedert ? "<em>" + h(t.kern) + "</em>" : h(t.kern)) +
       '</p>\n</div></section>\n<section class="thema"><div class="raster">\n<h2>Meine Position</h2>\n<div class="thema-text">' + kurz +
-      '<dl class="thema-felder">' + f + '</dl>\n<div class="thema-frage"><p>' + frage + '</p><a lang="gsw" href="' + B + "/kontakt.html?thema=" + h(t.id) + '">' + 'Säg mer, wo' +
+      '<dl class="thema-felder">' + f + '</dl>\n<div class="thema-frage"><p>' + frage + '</p><a href="' + B + "/kontakt.html?thema=" + h(t.id) + '">Anliegen zu ' + h(t.navTitel || t.titel) + ' schreiben' +
       '</a></div>' + (digital ? '<aside class="thema-frage" data-abstimmung="digital" hidden></aside>' : "") + '</div>\n</div></section>\n<section class="flaeche-nebel abschnitt"><div class="raster">\n<h2 class="abschnitt-titel">Weitere Positionen</h2>\n<ul class="sprungliste">' +
       sprung(liste, t.id) + "</ul>\n</div></section>";
   }
@@ -365,7 +365,7 @@
         var absaetze = ("«" + voll + "»").split(/\r?\n\s*\r?\n/).map(function (p) {
           return "<p>" + h(p.trim()) + "</p>";
         }).join("");
-        details = '<details class="stimme-details"><summary><span class="stimme-lesen">Ganze Stimme lesen</span><span class="stimme-einklappen">Ganze Stimme einklappen</span></summary><blockquote class="stimme-voll">' + absaetze + "</blockquote></details>";
+        details = '<details class="stimme-details"><summary><span class="stimme-lesen">Ganze Stimme lesen</span><span class="stimme-einklappen">Ganze Stimme einklappen</span><span class="nur-vorlesen"> von ' + h(s.name) + '</span></summary><blockquote class="stimme-voll">' + absaetze + "</blockquote></details>";
       }
       return '<li class="stimme"><blockquote>«' + h(kurz) + '»</blockquote><div class="stimme-unten"><div class="stimme-kopf">' + stimmeKopf(s) + '<p class="stimme-wer"><span class="balken">' + h(s.name) + "</span>" + zusatz + "</p></div>" + details + "</div></li>";
     }).join("");
