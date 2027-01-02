@@ -83,6 +83,15 @@
   ]
 }</script>
 <style>
+.hero .namenszug { left: 34cqw; bottom: 3.25cqw; pointer-events: none; }
+.hero .zug-klein { white-space: nowrap; background: #e3007d; }
+@media (max-width: 860px) {
+  .hero .namenszug { left: 39cqw; bottom: 1.7cqw; }
+  .hero .zug-klein { font-size: clamp(.75rem, 3.5cqw, 1rem); }
+}
+@media (max-width: 350px) {
+  .hero .namenszug { left: 35cqw; }
+}
 .drei .wort-schritte { grid-column: 5 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--abstand-4) var(--spalte); margin-top: var(--abstand-8); }
 .wort-schritte div { padding-top: var(--abstand-3); border-top: 1px solid var(--farbe-rolle-line); }
 .wort-schritte dt { font: 700 1.125rem/1.2 var(--titel); }
@@ -117,8 +126,8 @@
 <span class="film-tafel"><span class="film-gruss">Hoi, ich bin Roberto.</span><span class="film-unter" id="mein-weg-einstieg">Mein Weg begann mit einer Kochlehre.</span>
 <span class="film-play" id="mein-weg-linktext">Mein Weg <span class="nur-vorlesen">– Über mich</span><span aria-hidden="true"> →</span></span></span>
 <picture><img class="kampagnenportraet-buero" src="/roberto-cossai-website/bilder/roberto-cossai-portraet-buero-640.webp" srcset="/roberto-cossai-website/bilder/roberto-cossai-portraet-buero-640.webp 640w, /roberto-cossai-website/bilder/roberto-cossai-portraet-buero-960.webp 960w, /roberto-cossai-website/bilder/roberto-cossai-portraet-buero-1280.webp 1280w" sizes="(max-width: 1080px) 52vw, (max-width: 1520px) 35vw, 520px" width="2048" height="2355" alt="Roberto Cossai im dunkelblauen Anzug und weissen Hemd vor einem unscharfen Bürohintergrund" fetchpriority="high"></picture>
-<span class="namenszug"><span class="zug-klein">In den Kantonsrat</span><span class="zug-gross">Roberto Cossai</span></span>
 </a>
+<span class="namenszug"><span class="zug-klein">In den Luzerner Kantonsrat</span> <span class="zug-gross">Roberto Cossai</span></span>
 </figure></div>
 <div class="hero-rest">
 <p class="hero-satz">Ich höre zu, beziehe verständlich Stellung und bringe tragfähige Lösungen voran.</p>
