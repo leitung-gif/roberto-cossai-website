@@ -30,7 +30,7 @@
 <meta name="twitter:image" content="https://leitung-gif.github.io/roberto-cossai-website/og-roberto-cossai-portraet-2027.jpg">
 <link rel="preload" href="/roberto-cossai-website/schrift/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/roberto-cossai-website/css/tokens.css?v=2a5112b8">
-<link rel="stylesheet" href="/roberto-cossai-website/css/main.css?v=videoplaetze">
+<link rel="stylesheet" href="/roberto-cossai-website/css/main.css?v=20270102-barrierefreiheit">
 <link rel="stylesheet" href="/roberto-cossai-website/css/billboard.css?v=lorien-20261201">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://leitung-gif.github.io/roberto-cossai-website/"}, {"@type": "ListItem", "position": 2, "name": "Pinnwand", "item": "https://leitung-gif.github.io/roberto-cossai-website/billboard.html"}]}</script>
 <link rel="stylesheet" href="/roberto-cossai-website/ansprache.css?v=20270102-kopf">
@@ -39,11 +39,11 @@
 <p class="entwurf"><strong>Entwurf für das Kampagnenteam.</strong> Texte und Bilder sind noch nicht freigegeben.</p><a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 <header class="kopf"><div class="kopf-innen">
 <a class="kopf-marke" href="/roberto-cossai-website/" aria-label="Roberto Cossai, zur Startseite"><img class="kopf-logo" src="/roberto-cossai-website/logo/24_roberto-cossai-logo-transparent-fuer-hell.svg" width="4000" height="4000" alt=""><img class="kopf-mono" src="/roberto-cossai-website/logo/87_roberto-cossai-monogramm-box-hell.svg" width="1000" height="1000" alt=""></a>
-<nav class="nav" id="nav" aria-label="Hauptnavigation"><ul><li><a href="/roberto-cossai-website/positionen.html">Positionen</a></li><li><a href="/roberto-cossai-website/beitraege.html">Beiträge</a></li><li><a href="/roberto-cossai-website/billboard.html" aria-current="page">Pinnwand</a></li><li><a href="/roberto-cossai-website/ueber-mich.html">Über mich</a></li><li><a href="/roberto-cossai-website/medien.html">Medien</a></li><li><a href="/roberto-cossai-website/kontakt.html">Kontakt</a></li></ul></nav>
 <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
-<img class="kopf-fdp" src="/roberto-cossai-website/logo/fdp-logo-cyan.png" width="347" height="106" alt="FDP">
+<nav class="nav" id="nav" aria-label="Hauptnavigation"><ul><li><a href="/roberto-cossai-website/positionen.html">Positionen</a></li><li><a href="/roberto-cossai-website/beitraege.html">Beiträge</a></li><li><a href="/roberto-cossai-website/billboard.html" aria-current="page">Pinnwand</a></li><li><a href="/roberto-cossai-website/ueber-mich.html">Über mich</a></li><li><a href="/roberto-cossai-website/medien.html">Medien</a></li><li><a href="/roberto-cossai-website/kontakt.html">Kontakt</a></li></ul></nav>
+<img class="kopf-fdp" src="/roberto-cossai-website/logo/fdp-logo-cyan.png" width="347" height="106" alt="FDP.Die Liberalen">
 </div></header>
-<main id="inhalt">
+<main tabindex="-1" id="inhalt">
 <section class="flaeche-marke seitenkopf bb-kopf"><div class="raster">
 <nav class="brotkrume" aria-label="Brotkrume"><ol><li><a href="/roberto-cossai-website/">Start</a></li><li aria-current="page">Pinnwand</li></ol></nav>
 <h1>Pinnwand</h1>
@@ -53,21 +53,22 @@
 
 <section class="flaeche-invers bb-tafel" aria-labelledby="bb-titel" data-billboard><div class="raster">
 <h2 class="vh" id="bb-titel">Pinnwand</h2>
-<div class="bb-reiter" role="tablist" aria-label="Themen"><button type="button" role="tab" data-thema="alle" aria-selected="true" aria-controls="bb-feld">Alle<span class="bb-zahl"></span></button><button type="button" role="tab" data-thema="gesundheit" aria-selected="false" aria-controls="bb-feld" tabindex="-1">Gesundheit<span class="bb-zahl"></span></button><button type="button" role="tab" data-thema="erreichbarkeit" aria-selected="false" aria-controls="bb-feld" tabindex="-1">Erreichbarkeit<span class="bb-zahl"></span></button><button type="button" role="tab" data-thema="sicherheit" aria-selected="false" aria-controls="bb-feld" tabindex="-1">Sicherheit<span class="bb-zahl"></span></button><button type="button" role="tab" data-thema="digital" aria-selected="false" aria-controls="bb-feld" tabindex="-1">Digitalisierung<span class="bb-zahl"></span></button><button type="button" role="tab" data-thema="wohnen" aria-selected="false" aria-controls="bb-feld" tabindex="-1">Wohnen<span class="bb-zahl"></span></button><button type="button" role="tab" data-thema="finanzen" aria-selected="false" aria-controls="bb-feld" tabindex="-1">Finanzen<span class="bb-zahl"></span></button><button type="button" role="tab" data-thema="bildung" aria-selected="false" aria-controls="bb-feld" tabindex="-1">Bildung<span class="bb-zahl"></span></button></div>
-<div class="bb-feld" id="bb-feld" role="tabpanel" aria-live="polite" tabindex="0"><p class="bb-leer">Die Pinnwand lädt.</p></div>
-<div class="bb-fuss"><p class="bb-stand"></p><button class="bb-umschalten" type="button" aria-pressed="false" aria-controls="bb-feld" hidden>Als Liste zeigen</button></div>
+<div class="bb-reiter" role="tablist" aria-label="Themen"><button type="button" role="tab" id="bb-reiter-alle" data-thema="alle" aria-selected="true" aria-controls="bb-feld">Alle<span class="bb-zahl" aria-hidden="true"></span></button><button type="button" role="tab" id="bb-reiter-gesundheit" data-thema="gesundheit" aria-selected="false" aria-controls="bb-feld" tabindex="-1">Gesundheit<span class="bb-zahl" aria-hidden="true"></span></button><button type="button" role="tab" id="bb-reiter-erreichbarkeit" data-thema="erreichbarkeit" aria-selected="false" aria-controls="bb-feld" tabindex="-1">Erreichbarkeit<span class="bb-zahl" aria-hidden="true"></span></button><button type="button" role="tab" id="bb-reiter-sicherheit" data-thema="sicherheit" aria-selected="false" aria-controls="bb-feld" tabindex="-1">Sicherheit<span class="bb-zahl" aria-hidden="true"></span></button><button type="button" role="tab" id="bb-reiter-digital" data-thema="digital" aria-selected="false" aria-controls="bb-feld" tabindex="-1">Digitalisierung<span class="bb-zahl" aria-hidden="true"></span></button><button type="button" role="tab" id="bb-reiter-wohnen" data-thema="wohnen" aria-selected="false" aria-controls="bb-feld" tabindex="-1">Wohnen<span class="bb-zahl" aria-hidden="true"></span></button><button type="button" role="tab" id="bb-reiter-finanzen" data-thema="finanzen" aria-selected="false" aria-controls="bb-feld" tabindex="-1">Finanzen<span class="bb-zahl" aria-hidden="true"></span></button><button type="button" role="tab" id="bb-reiter-bildung" data-thema="bildung" aria-selected="false" aria-controls="bb-feld" tabindex="-1">Bildung<span class="bb-zahl" aria-hidden="true"></span></button></div>
+<div class="bb-feld" id="bb-feld" role="tabpanel" aria-labelledby="bb-reiter-alle" tabindex="0"><p class="bb-leer">Die Pinnwand lädt.</p></div>
+<div class="bb-fuss"><p class="bb-stand" role="status"></p><button class="bb-umschalten" type="button" aria-controls="bb-feld" hidden>Als Liste zeigen</button></div>
 </div></section>
 
 <section class="abschnitt" id="bb-schreiben" aria-labelledby="bb-form-titel"><div class="raster">
 <div class="bb-form">
 <h2 id="bb-form-titel">Dein Eintrag für die Pinnwand</h2>
 <form novalidate>
-<fieldset class="bb-themen feld"><legend>Thema</legend><label><input type="radio" name="thema" value="gesundheit"><span>Gesundheit</span></label><label><input type="radio" name="thema" value="erreichbarkeit"><span>Erreichbarkeit</span></label><label><input type="radio" name="thema" value="sicherheit"><span>Sicherheit</span></label><label><input type="radio" name="thema" value="digital"><span>Digitalisierung</span></label><label><input type="radio" name="thema" value="wohnen"><span>Wohnen</span></label><label><input type="radio" name="thema" value="finanzen"><span>Finanzen</span></label><label><input type="radio" name="thema" value="bildung"><span>Bildung</span></label></fieldset>
-<p class="fehler" data-fehler="thema"></p>
-<div class="feld"><label for="bb-text">Was soll an der Pinnwand stehen?</label><p class="hilfe" id="bb-hilfe">Was fällt dir auf oder was wünschst du dir? Bitte schreib keine Namen, Adressen, E-Mail-Adressen, Telefonnummern oder andere Angaben, an denen man dich oder andere erkennen kann.</p><textarea id="bb-text" name="text" maxlength="140" aria-describedby="bb-hilfe bb-zaehler" required></textarea><p class="bb-zaehler" id="bb-zaehler" aria-live="polite"></p><p class="fehler" data-fehler="text"></p></div>
+<div class="fehleruebersicht" data-fehleruebersicht hidden tabindex="-1" aria-labelledby="formularfehler-titel"><h2 id="formularfehler-titel">Bitte korrigieren</h2><ul></ul></div>
+<fieldset class="bb-themen feld"><legend>Thema</legend><label><input id="bb-thema-gesundheit" type="radio" name="thema" value="gesundheit"><span>Gesundheit</span></label><label><input type="radio" name="thema" value="erreichbarkeit"><span>Erreichbarkeit</span></label><label><input type="radio" name="thema" value="sicherheit"><span>Sicherheit</span></label><label><input type="radio" name="thema" value="digital"><span>Digitalisierung</span></label><label><input type="radio" name="thema" value="wohnen"><span>Wohnen</span></label><label><input type="radio" name="thema" value="finanzen"><span>Finanzen</span></label><label><input type="radio" name="thema" value="bildung"><span>Bildung</span></label></fieldset>
+<p class="fehler" id="bb-thema-fehler" data-fehler="thema"></p>
+<div class="feld"><label for="bb-text">Was soll an der Pinnwand stehen?</label><p class="hilfe" id="bb-hilfe">Was fällt dir auf oder was wünschst du dir? Bitte schreib keine Namen, Adressen, E-Mail-Adressen, Telefonnummern oder andere Angaben, an denen man dich oder andere erkennen kann.</p><textarea id="bb-text" name="text" maxlength="140" aria-describedby="bb-hilfe bb-zaehler" required></textarea><p class="bb-zaehler" id="bb-zaehler"></p><p class="nur-vorlesen" id="bb-zeichenstatus" role="status"></p><p class="fehler" id="bb-text-fehler" data-fehler="text"></p></div>
 <div class="topf" aria-hidden="true"><label for="bb-web">Website</label><input id="bb-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <button class="knopf" type="submit" disabled>Eintrag abschicken</button>
-<p class="antwort" role="status" tabindex="-1"></p>
+<p class="antwort" role="status"></p>
 </form>
 <p class="bb-kontakt">Möchtest du mir persönlich schreiben? <a href="kontakt.html">Zum Kontaktformular</a>.</p>
 </div>
@@ -92,14 +93,15 @@
 <li data-cms-instagram><a href="https://www.instagram.com/roberto.cossai/" rel="me">Instagram</a></li>
 <li><a href="/roberto-cossai-website/medien.html">Medien</a></li>
 <li><a href="/roberto-cossai-website/impressum.html">Impressum</a></li>
+<li><a href="/roberto-cossai-website/barrierefreiheit.html">Barrierefreiheit</a></li>
 <li><a href="/roberto-cossai-website/datenschutz.html">Datenschutz</a></li>
 </ul></nav>
-<div class="fuss-fdp"><img src="/roberto-cossai-website/logo/fdp-logo-weiss.png" width="347" height="106" alt="FDP" loading="lazy"></div>
+<div class="fuss-fdp"><img src="/roberto-cossai-website/logo/fdp-logo-weiss.png" width="347" height="106" alt="" loading="lazy"></div>
 </div></footer>
 <a class="mobil-aktion" href="/roberto-cossai-website/kontakt.html" lang="gsw">Säg mer, wo</a>
-<script src="/roberto-cossai-website/js/main.js?v=videoplaetze" defer></script>
-<script src="/roberto-cossai-website/js/cms.js?v=20270101-2" defer></script>
-<script src="/roberto-cossai-website/js/billboard.js?v=pinnwand" defer></script>
+<script src="/roberto-cossai-website/js/main.js?v=20270102-barrierefreiheit" defer></script>
+<script src="/roberto-cossai-website/js/cms.js?v=20270102-barrierefreiheit" defer></script>
+<script src="/roberto-cossai-website/js/billboard.js?v=20270102-barrierefreiheit" defer></script>
 <script src="/roberto-cossai-website/ansprache.js?v=20270102-kopf" defer></script>
 </body>
 </html>

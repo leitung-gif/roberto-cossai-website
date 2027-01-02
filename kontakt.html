@@ -30,7 +30,7 @@
 <meta name="twitter:image" content="https://leitung-gif.github.io/roberto-cossai-website/og-roberto-cossai-portraet-2027.jpg">
 <link rel="preload" href="/roberto-cossai-website/schrift/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/roberto-cossai-website/css/tokens.css?v=2a5112b8">
-<link rel="stylesheet" href="/roberto-cossai-website/css/main.css?v=videoplaetze">
+<link rel="stylesheet" href="/roberto-cossai-website/css/main.css?v=20270102-barrierefreiheit">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://leitung-gif.github.io/roberto-cossai-website/"}, {"@type": "ListItem", "position": 2, "name": "Kontakt", "item": "https://leitung-gif.github.io/roberto-cossai-website/kontakt.html"}]}</script>
 <link rel="stylesheet" href="/roberto-cossai-website/ansprache.css?v=20270102-kopf">
 </head>
@@ -38,35 +38,37 @@
 <p class="entwurf"><strong>Entwurf für das Kampagnenteam.</strong> Texte und Bilder sind noch nicht freigegeben.</p><a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 <header class="kopf"><div class="kopf-innen">
 <a class="kopf-marke" href="/roberto-cossai-website/" aria-label="Roberto Cossai, zur Startseite"><img class="kopf-logo" src="/roberto-cossai-website/logo/24_roberto-cossai-logo-transparent-fuer-hell.svg" width="4000" height="4000" alt=""><img class="kopf-mono" src="/roberto-cossai-website/logo/87_roberto-cossai-monogramm-box-hell.svg" width="1000" height="1000" alt=""></a>
-<nav class="nav" id="nav" aria-label="Hauptnavigation"><ul><li><a href="/roberto-cossai-website/positionen.html">Positionen</a></li><li><a href="/roberto-cossai-website/beitraege.html">Beiträge</a></li><li><a href="/roberto-cossai-website/billboard.html">Pinnwand</a></li><li><a href="/roberto-cossai-website/ueber-mich.html">Über mich</a></li><li><a href="/roberto-cossai-website/medien.html">Medien</a></li><li><a href="/roberto-cossai-website/kontakt.html" aria-current="page">Kontakt</a></li></ul></nav>
 <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
-<img class="kopf-fdp" src="/roberto-cossai-website/logo/fdp-logo-cyan.png" width="347" height="106" alt="FDP">
+<nav class="nav" id="nav" aria-label="Hauptnavigation"><ul><li><a href="/roberto-cossai-website/positionen.html">Positionen</a></li><li><a href="/roberto-cossai-website/beitraege.html">Beiträge</a></li><li><a href="/roberto-cossai-website/billboard.html">Pinnwand</a></li><li><a href="/roberto-cossai-website/ueber-mich.html">Über mich</a></li><li><a href="/roberto-cossai-website/medien.html">Medien</a></li><li><a href="/roberto-cossai-website/kontakt.html" aria-current="page">Kontakt</a></li></ul></nav>
+<img class="kopf-fdp" src="/roberto-cossai-website/logo/fdp-logo-cyan.png" width="347" height="106" alt="FDP.Die Liberalen">
 </div></header>
-<main id="inhalt">
+<main tabindex="-1" id="inhalt">
 <section class="flaeche-marke seitenkopf"><div class="raster">
 <nav class="brotkrume" aria-label="Brotkrume"><ol><li><a href="/roberto-cossai-website/">Start</a></li><li aria-current="page">Kontakt</li></ol></nav>
 <h1><span lang="gsw">Säg mer, wo</span></h1>
 <p class="einstieg" data-cms-text="kontakt_einladung">Schreib mir, was du erlebt hast, was dir auffällt oder was in Luzern besser laufen könnte. Mein Team und ich lesen jede Nachricht. Sage ich dir einen nächsten Schritt zu, erfährst du, was daraus geworden ist.</p>
+<p class="kontakt-hilfelink"><a href="#hilfe-beratung">Direkt zu Hilfe und Beratung</a></p>
 </div></section>
 
 <section class="abschnitt"><div class="raster">
 <div class="kontakt-form">
-<form method="post" data-modus="wix" data-sammlung="Kontaktanfragen" data-danke="Danke, deine Nachricht ist angekommen. Wir melden uns bei dir." data-fehlschlag="Deine Nachricht konnte nicht gesendet werden. Versuch es noch einmal oder schreib direkt an hallo@robertocossai.ch." novalidate>
-<div class="feld"><label for="ort">Thema oder Betreff</label><input id="ort" name="ort" type="text" maxlength="120" required data-meldung="Gib ein Thema oder einen Betreff ein."><p class="fehler" data-fehler="ort"></p></div>
-<div class="feld"><label for="anliegen">Dein Anliegen</label><p class="hilfe" id="anliegen-hilfe">Was ist passiert oder was schlägst du vor? Wenn es um einen bestimmten Ort geht, nenn ihn.</p><textarea id="anliegen" name="anliegen" aria-describedby="anliegen-hilfe" maxlength="4000" required data-meldung="Beschreib bitte dein Anliegen."></textarea><p class="fehler" data-fehler="anliegen"></p></div>
-<div class="feld"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" required data-meldung="Bitte gib deinen Namen an."><p class="fehler" data-fehler="name"></p></div>
+<form method="post" data-modus="wix" data-sammlung="Kontaktanfragen" data-danke="Danke, deine Nachricht ist angekommen. Wir melden uns bei dir." data-fehlschlag="Deine Nachricht konnte nicht gesendet werden. Versuch es noch einmal oder nutz den E-Mail-Link unter dem Formular." novalidate>
+<div class="fehleruebersicht" data-fehleruebersicht hidden tabindex="-1" aria-labelledby="formularfehler-titel"><h2 id="formularfehler-titel">Bitte korrigieren</h2><ul></ul></div>
+<div class="feld"><label for="ort">Thema oder Betreff</label><input id="ort" name="ort" type="text" maxlength="120" required data-meldung="Gib ein Thema oder einen Betreff ein."><p class="fehler" id="ort-fehler" data-fehler="ort"></p></div>
+<div class="feld"><label for="anliegen">Dein Anliegen</label><p class="hilfe" id="anliegen-hilfe">Was ist passiert oder was schlägst du vor? Wenn es um einen bestimmten Ort geht, nenn ihn.</p><textarea id="anliegen" name="anliegen" aria-describedby="anliegen-hilfe" maxlength="4000" required data-meldung="Beschreib bitte dein Anliegen."></textarea><p class="fehler" id="anliegen-fehler" data-fehler="anliegen"></p></div>
+<div class="feld"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" required data-meldung="Bitte gib deinen Namen an."><p class="fehler" id="name-fehler" data-fehler="name"></p></div>
 <div class="feld"><label for="quartier">Quartier <span class="frei">freiwillig</span></label><input id="quartier" name="quartier" type="text" autocomplete="address-level3" maxlength="120"></div>
-<div class="feld"><label for="email">E-Mail-Adresse</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required data-meldung="Bitte gib eine gültige E-Mail-Adresse ein."><p class="fehler" data-fehler="email"></p></div>
+<div class="feld"><label for="email">E-Mail-Adresse</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required data-meldung="Bitte gib eine gültige E-Mail-Adresse ein."><p class="fehler" id="email-fehler" data-fehler="email"></p></div>
 <div class="feld wahl"><input id="rueckfrage" name="rueckfrage" type="checkbox" checked><label for="rueckfrage">Ihr dürft bei mir nachfragen.</label></div>
 <div class="topf" aria-hidden="true"><label for="web">Website</label><input id="web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <p class="pruef-hinweis" data-cms-text="kontakt_freigabe_hinweis">Deine Nachricht dient der Kontaktaufnahme und Rückmeldung. Eine Veröffentlichung braucht deine separate Freigabe.</p>
-<button class="knopf" type="submit">Nachricht senden</button><p class="antwort" role="status" tabindex="-1"></p><p class="hilfe">Lieber per E-Mail? Schreib direkt an <a href="mailto:hallo@robertocossai.ch">hallo@robertocossai.ch</a>.</p>
+<button class="knopf" type="submit">Nachricht senden</button><p class="antwort" role="status"></p><p class="hilfe"><a href="#email-kontakt">Per E-Mail schreiben</a></p>
 <p class="hilfe" style="margin-top:var(--abstand-4)">Wie wir mit deinen Angaben umgehen, steht im <a href="/roberto-cossai-website/datenschutz.html">Datenschutz</a>.</p>
 </form></div>
 <div class="kontakt-seite">
 <section class="ablauf"><h2>Freigabe vor der Veröffentlichung</h2><p>Wenn wir deinen Beitrag veröffentlichen möchten, zeigen wir dir den genauen Wortlaut und die Angaben, die daneben stehen würden. Du entscheidest, ob du diesen Eintrag separat freigibst.</p></section>
-<section class="notruf"><h2>Hilfe und Beratung</h2><p>Bei akuter Gefahr: <a href="tel:117">Notruf 117</a>.</p><p>Wenn du Gewalt erlebt hast und Unterstützung suchst: <a href="https://disg.lu.ch/themen/opfer%20von%20straftaten/opferberatung">Opferberatung Kanton Luzern</a>.</p></section>
-<section><h2>Direkt</h2><p><a href="mailto:hallo@robertocossai.ch">hallo@robertocossai.ch</a></p><p><a href="https://www.linkedin.com/in/roberto-cossai/" rel="me">LinkedIn</a></p></section>
+<section class="notruf" aria-labelledby="hilfe-beratung"><h2 id="hilfe-beratung" tabindex="-1">Hilfe und Beratung</h2><p>Bei akuter Gefahr: <a href="tel:117">Notruf 117</a>.</p><p>Wenn du Gewalt erlebt hast und Unterstützung suchst: <a href="https://disg.lu.ch/themen/opfer%20von%20straftaten/opferberatung">Opferberatung Kanton Luzern</a>.</p></section>
+<section><h2>Direkt</h2><p><a id="email-kontakt" href="mailto:hallo@robertocossai.ch">hallo@robertocossai.ch</a></p><p><a href="https://www.linkedin.com/in/roberto-cossai/" rel="me">LinkedIn</a></p></section>
 <section><h2>Für die Medien</h2><p><a href="/roberto-cossai-website/medien.html">Porträt und Kurzbiografie</a></p></section>
 </div>
 </div></section>
@@ -88,13 +90,14 @@
 <li data-cms-instagram><a href="https://www.instagram.com/roberto.cossai/" rel="me">Instagram</a></li>
 <li><a href="/roberto-cossai-website/medien.html">Medien</a></li>
 <li><a href="/roberto-cossai-website/impressum.html">Impressum</a></li>
+<li><a href="/roberto-cossai-website/barrierefreiheit.html">Barrierefreiheit</a></li>
 <li><a href="/roberto-cossai-website/datenschutz.html">Datenschutz</a></li>
 </ul></nav>
-<div class="fuss-fdp"><img src="/roberto-cossai-website/logo/fdp-logo-weiss.png" width="347" height="106" alt="FDP" loading="lazy"></div>
+<div class="fuss-fdp"><img src="/roberto-cossai-website/logo/fdp-logo-weiss.png" width="347" height="106" alt="" loading="lazy"></div>
 </div></footer>
 <a class="mobil-aktion" href="/roberto-cossai-website/kontakt.html" lang="gsw">Säg mer, wo</a>
-<script src="/roberto-cossai-website/js/main.js?v=videoplaetze" defer></script>
-<script src="/roberto-cossai-website/js/cms.js?v=20270101-2" defer></script>
-<script src="/roberto-cossai-website/ansprache.js?v=20270102-kopf" defer></script>
+<script src="/roberto-cossai-website/js/main.js?v=20270102-barrierefreiheit" defer></script>
+<script src="/roberto-cossai-website/js/cms.js?v=20270102-barrierefreiheit" defer></script>
+<script src="/roberto-cossai-website/ansprache.js?v=20270102-kontakt-einfach" defer></script>
 </body>
 </html>

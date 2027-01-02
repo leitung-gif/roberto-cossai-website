@@ -2,6 +2,10 @@
   "use strict";
 
   const sieTexte = {
+  "Hast du Schwierigkeiten, diese Website zu nutzen? Oder brauchst du einen Inhalt in einem anderen Format?": "Haben Sie Schwierigkeiten, diese Website zu nutzen? Oder brauchen Sie einen Inhalt in einem anderen Format?",
+  "Schreib mir an": "Schreiben Sie mir an",
+  "Wenn möglich, nenn die betroffene Seite und beschreib kurz, wobei du Unterstützung brauchst.": "Wenn möglich, nennen Sie die betroffene Seite und beschreiben Sie kurz, wobei Sie Unterstützung brauchen.",
+  "Deine Nachricht konnte nicht gesendet werden. Versuch es noch einmal oder nutz den E-Mail-Link unter dem Formular.": "Ihre Nachricht konnte nicht gesendet werden. Versuchen Sie es noch einmal oder nutzen Sie den E-Mail-Link unter dem Formular.",
   "Hoi, ich bin Roberto.": "Grüezi, ich bin Roberto Cossai.",
   "Vier Fragen an dich": "Vier Fragen an Sie",
   "Wo drückt es dich?": "Wo drückt es bei Ihnen?",
