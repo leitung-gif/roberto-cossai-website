@@ -75,9 +75,7 @@
 }
 @media (max-width: 860px) {
   .bb-tafel { padding-block: var(--abstand-12) var(--abstand-16); }
-  .bb-reiter { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--rand) * -1); padding-inline: var(--rand); scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--rand); }
-  .bb-reiter::-webkit-scrollbar { display: none; }
-  .bb-reiter button { flex: none; scroll-snap-align: start; }
+  .bb-reiter button { max-inline-size: 100%; overflow-wrap: anywhere; }
   .bb-feld { padding-block: var(--abstand-8); }
   .bb-wolke { gap: .3em .8em; }
   .bb-liste li { grid-template-columns: minmax(0, 1fr); }
