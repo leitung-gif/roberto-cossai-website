@@ -82,9 +82,7 @@
   const speicherSchluessel = "robertocossai-ansprache";
   const haupt = document.querySelector("main");
   const marke = document.querySelector(".kopf-marke");
-  const leiste = document.querySelector(".ansprache-leiste");
-  const mobil = leiste && leiste.querySelector(".raster");
-  if (!marke || !mobil) return;
+  if (!haupt || !marke) return;
 
   const schalter = document.createElement("div");
   schalter.className = "ansprache";
@@ -94,7 +92,6 @@
     '<span class="ansprache-felder"><button type="button" data-form="du">Du</button>' +
     '<button type="button" data-form="sie">Sie</button></span>';
   const knoepfe = schalter.querySelectorAll("button");
-  const gross = matchMedia("(min-width: 1152px)");
   const originalTexte = new WeakMap();
   const originalAttribute = new WeakMap();
   const attribute = ["placeholder", "aria-label"];
@@ -104,14 +101,6 @@
     if (localStorage.getItem(speicherSchluessel) === "sie") modus = "sie";
   } catch (_) {
     // Auf dieser Seite funktioniert die Auswahl auch ohne lokalen Speicher.
-  }
-
-  function platzieren() {
-    const fokus = schalter.contains(document.activeElement) ? document.activeElement : null;
-    if (gross.matches) marke.after(schalter);
-    else mobil.append(schalter);
-    leiste.hidden = gross.matches;
-    if (fokus) fokus.focus({ preventScroll: true });
   }
 
   function sieFassung(quelltext, element) {
@@ -194,8 +183,7 @@
   window.addEventListener("storage", event => {
     if (event.key === speicherSchluessel) anzeigen(event.newValue === "sie" ? "sie" : "du");
   });
-  gross.addEventListener("change", platzieren);
-  platzieren();
+  marke.after(schalter);
   anzeigen(modus);
 
   const beobachter = new MutationObserver(aenderungen => {
