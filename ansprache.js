@@ -2,7 +2,7 @@
   "use strict";
 
   const sieTexte = {
-  "Hoi, ich bin Roberto.": "Grüezi, ich bin Roberto.",
+  "Hoi, ich bin Roberto.": "Grüezi, ich bin Roberto Cossai.",
   "Vier Fragen an dich": "Vier Fragen an Sie",
   "Wo drückt es dich?": "Wo drückt es bei Ihnen?",
   "Wähle eine Frage und schreib mir, was du erlebt hast oder was dir auffällt.": "Wählen Sie eine Frage und schreiben Sie mir, was Sie erlebt haben oder was Ihnen auffällt.",
